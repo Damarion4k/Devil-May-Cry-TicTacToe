@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta name = "viewport" content = "width = device-width, initial-scale = 1.0">
+        <title>Devil May Draw</title>
+        <link rel = "stylesheet" href = "deck.css">
+    </head>
+    <body>
+        <canvas id = "confetti-canvas"></canvas>
+
+        <div class = "stage">
+
+            <div class = "crest">
+                <p class = "eyebrow">A pact sealed by brothers</p>
+                <h1>Devil May Draw</h1>
+                <p class = "sub">Tic &middot; Tac &middot; Toe</p>
+                <hr>
+                </div>
+
+            <div class = "scoreboard">
+                <div class = "score-card p1" id = "card-p1">
+                    <div class = "name">Dante</div>
+                    <div class = "mark">⚔️</div>
+                    <div class = "tally" id = "score-x">0</div>
+                </div>
+                <div class = "vs-divider">VS</div>
+                <div class = "score-card p2" id = "card-p2">
+                    <div class = "name">Virgil</div>
+                    <div class = "mark">🗡️</div>
+                    <div class = "tally" id = "score-o">0</div>
+                </div>
+            </div>
+            <p class = "goal-note">First to <b>10</b> claims the seal</p>  
+
+            <div class = "status" id = "status">Dante's turn to strike</div>
+            <div class = "board-wrap" id = "board-wrap">
+                <span class = "corner-tl"></span>
+                <span class = "corner-br"></span>
+                <div class = "board" id = "board"></div>
+            </div>
+
+            <div class = "controls">
+                <button id = "new-round-btn">🔄 New round?</button>
+                <button class = "danger" id = "reset-score-btn">⚠️ Reset Score?</button>
+            </div>
+
+            <footer>Inspiration &mdash Devil May Cry</footer>
+            </div>
+
+            <div class = "overlay" id = "overlay">
+                <div class = "overlay-content" id = "overlay-content">
+                    <p class = "eyebrow">The Seal Is <b>Broken</b></p>
+                    <h2 id = "overlay-title">Dante claims victory</h2>
+                    <p id = "overlay-sub">10 victories claimed!!! The pact is complete.</p>
+                    <button id = "overlay-restart-btn">Will you like to forge a new pact</button>
+                </div>
+            </div>
+
+    </body>
+</html>
