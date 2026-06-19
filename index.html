@@ -4,57 +4,130 @@
         <meta name = "viewport" content = "width = device-width, initial-scale = 1.0">
         <title>Devil May Draw</title>
         <link rel = "stylesheet" href = "deck.css">
+        <script src = "dmc.js" defer></script>
+        <link rel = "preconnect" href = "https://fonts.googleapis.com">
+        <link href = "https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=
+        Cinzel:wght@400;600;700&family=EB+Garamond:ital@0;1&display=swap" rel = "stylesheet">
     </head>
     <body>
         <canvas id = "confetti-canvas"></canvas>
 
-        <div class = "stage">
+       <div class = "stage">
 
-            <div class = "crest">
-                <p class = "eyebrow">A pact sealed by brothers</p>
-                <h1>Devil May Draw</h1>
-                <p class = "sub">Tic &middot; Tac &middot; Toe</p>
-                <hr>
-                </div>
+  <div class = "crest">
+    <p class = "eyebrow">A Pact Sealed In Blood</p>
+    <h1>Devil May Draw</h1>
+    <p class = "sub">Tic &middot; Tac &middot; Toe</p>
+    <hr>
+  </div>
 
-            <div class = "scoreboard">
-                <div class = "score-card p1" id = "card-p1">
-                    <div class = "name">Dante</div>
-                    <div class = "mark">⚔️</div>
-                    <div class = "tally" id = "score-x">0</div>
-                </div>
-                <div class = "vs-divider">VS</div>
-                <div class = "score-card p2" id = "card-p2">
-                    <div class = "name">Virgil</div>
-                    <div class = "mark">🗡️</div>
-                    <div class = "tally" id = "score-o">0</div>
-                </div>
-            </div>
-            <p class = "goal-note">First to <b>10</b> claims the seal</p>  
+  <div class = "setup-panel" id = "setup-panel">
 
-            <div class = "status" id = "status">Dante's turn to strike</div>
-            <div class = "board-wrap" id = "board-wrap">
-                <span class = "corner-tl"></span>
-                <span class = "corner-br"></span>
-                <div class = "board" id = "board"></div>
-            </div>
+    <div class = "setup-row">
+      <div class = "label">Choose Your Foe</div>
+      <div class = "pill-group" id="mode-pills">
+        <div class = "pill selected" data-mode = "pvp">Demon Hunter</div>
+        <div class = "pill" data-mode="cpu">The Computer</div>
+      </div>
+    </div>
 
-            <div class = "controls">
-                <button id = "new-round-btn">🔄 New round?</button>
-                <button class = "danger" id = "reset-score-btn">⚠️ Reset Score?</button>
-            </div>
+    <div class = "setup-row" id="pvp-character-row">
+      <div class = "player-setup-group for-x">
+        <div class = "who"> ✕ Player One — Choose Your Devil Hunter</div>
+        <div class = "char-grid" id = "char-grid-x"></div>
+        <div class = "custom-name-row">
+          <span>Or name your own:</span>
+          <input type = "text" id = "custom-name-x" placeholder = "Type a name..." maxlength = "16">
+        </div>
+      </div>
+      <div class = "player-setup-group for-o">
+        <div class = "who"> ◯ Player Two — Choose Your Devil Hunter</div>
+        <div class = "char-grid" id = "char-grid-o"></div>
+        <div class = "custom-name-row">
+          <span>Or name your own:</span>
+          <input type = "text" id="custom-name-o" placeholder = "Type a name..." maxlength = "16">
+        </div>
+      </div>
+    </div>
 
-            <footer>Inspiration &mdash Devil May Cry</footer>
-            </div>
+    <div class = "setup-row" id="cpu-character-row" style = "display:none;">
+      <div class = "player-setup-group for-x">
+        <div class = "who">Choose Your Devil Hunter</div>
+        <div class = "char-grid" id = "char-grid-cpu"></div>
+        <div class = "custom-name-row">
+          <span>Or name your own:</span>
+          <input type = "text" id = "custom-name-cpu" placeholder = "Type a name..." maxlength = "16">
+        </div>
+      </div>
+    </div>
 
-            <div class = "overlay" id = "overlay">
-                <div class = "overlay-content" id = "overlay-content">
-                    <p class = "eyebrow">The Seal Is <b>Broken</b></p>
-                    <h2 id = "overlay-title">Dante claims victory</h2>
-                    <p id = "overlay-sub">10 victories claimed!!! The pact is complete.</p>
-                    <button id = "overlay-restart-btn">Will you like to forge a new pact</button>
-                </div>
-            </div>
+    <div class = "setup-row" id = "mark-row" style = "display:none;">
+      <div class = "label">Play As</div>
+      <div class = "pill-group" id = "mark-pills">
+        <div class = "pill selected" data-mark = "X">✕</div>
+        <div class = "pill" data-mark = "O">◯</div>
+      </div>
+    </div>
+
+    <div class = "setup-row" id = "difficulty-row" style = "display:none;">
+      <div class = "label">Difficulty</div>
+      <div class = "pill-group" id = "difficulty-pills">
+        <div class = "pill" data-diff = "easy">Human</div>
+        <div class = "pill selected" data-diff = "medium">Devil Hunter</div>
+        <div class = "pill" data-diff = "hard">Son of Sparda</div>
+      </div>
+    </div>
+
+    <button class = "begin-btn" id = "begin-btn">⚔ Begin The Pact</button>
+  </div>
+
+  
+  <div class = "game-area hidden" id = "game-area">
+
+    <div class = "mode-toggle">
+      <button id = "change-mode-btn">↺ Change Foe</button>
+    </div>
+
+    <div class = "scoreboard">
+      <div class = "score-card p1" id = "card-p1">
+        <div class = "name" id = "name-x">Dante</div>
+        <div class = "mark">✕</div>
+        <div class = "tally" id = "score-x">0</div>
+      </div>
+      <div class = "vs-divider">VS</div>
+      <div class = "score-card p2" id = "card-p2">
+        <div class = "name" id = "name-o">Vergil</div>
+        <div class = "mark">◯</div>
+        <div class = "tally" id = "score-o">0</div>
+      </div>
+    </div>
+    <p class = "goal-note">First to <b>5</b> wins claims the Seal</p>
+
+    <div class = "status" id = "status">Dante's turn to strike</div>
+
+    <div class = "board-wrap" id = "board-wrap">
+      <span class = "corner-tl"></span>
+      <span class = "corner-br"></span>
+      <div class = "board" id = "board"></div>
+    </div>
+
+    <div class = "controls">
+      <button id = "new-round-btn">⟳ New Round</button>
+      <button id = "reset-score-btn" class = "danger">⚠ Reset Score</button>
+    </div>
+  </div>
+
+  <footer>Inspired By &mdash; Devil May Cry</footer>
+</div>
+
+<div class = "overlay" id = "overlay">
+  <div class = "overlay-content">
+    <p class = "eyebrow">The Seal Is Broken</p>
+    <h2 id = "overlay-title">SLAYER WINS</h2>
+    <p id = "overlay-sub">10 victories claimed. The pact is complete.</p>
+    <button id = "overlay-restart-btn">Forge A New Pact</button>
+  </div>
+</div>
 
     </body>
 </html>
