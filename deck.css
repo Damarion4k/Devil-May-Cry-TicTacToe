@@ -181,8 +181,10 @@ h1{
     animation: statusPulse 1s ease-in-out infinite;
 }
 
-@Keyframes statusPulse{
-    0%, 100%{text-shadow: 0 0 10px rgba(255, 31, 61, 0.4); transform: scale(1);}
+@keyframes statusPulse{
+    0%, 100%{text-shadow: 0 0 10px rgba(255, 31, 61, 0.4); 
+        transform: scale(1);
+    }
     50%{text-shadow: 0 0 24px rgba(255, 31, 61, 0.9), 0 0 40px rgba(201, 169, 97, 0.4); transform: scale(1.04);}
 }
 
@@ -190,7 +192,7 @@ h1{
 .board-wrap{
     position: relative;
     padding: 18px;
-    backgorund: linear-gradient(160deg, rgba(26, 6, 8, 0.85), rgba(8, 6, 6, 0.92));
+    background: linear-gradient(160deg, rgba(26, 6, 8, 0.85), rgba(8, 6, 6, 0.92));
     border: 1px solid var(--gold-dim);
     border-radius: 10px;
     box-shadow: 0 0 1px rgba(163, 13, 26, 0.25),
@@ -243,7 +245,7 @@ h1{
 .cell{
     background: linear-gradient(145deg, #150707, #0c0606);
     border: 1px solid rgba(201, 169, 97, 0.25);
-    border-rafius: 6px;
+    border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -274,5 +276,188 @@ h1{
     font-weight: 700;
 }
 .cell .mark-o{
-    color: var(--go)
+    color: var(--gold);
+    text-shadow: 0 0 14px rgba(201, 169, 97, 0.7);
+}
+@keyframes markIn{
+    0%{
+        transform: scale(0) rotate(-25deg); 
+        opacity: 0; 
+    }
+    100%{
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+.cell.win-cell{
+animation: winFlash 0.6s ease-in-out infintie alternate;
+}
+@keyframes winFlash{
+    0%{
+        background: linear-gradient(145deg, #220a0a, #120707);
+        box-shadow: inset 0 0 10px rgba(255, 31, 61, 0.2);
+    }
+    100%{
+        background: linear-gradient(145deg, #4a0e10, #1a0606);
+        box-shadow: inset 0 0 28px rgba(255, 31, 61, 0.7), 0 0 18px rgba(255, 31, 61, 0.5);
+    }
+}
+
+/* WIN SHAKE ANIMATION */
+.board-wrap.shake{
+    animation: shake 0.45s ease;
+}
+@keyframes shake{
+    0%, 100%{
+        transform: translate(0, 0);
+    }
+    20%{
+        transform: translate(-6px, 2px) rotate(-0.6deg);
+    }
+    40%{
+        transform: translate(5px, -3px) rotate(0.6deg);
+    }
+    60%{
+        transform: translate(-4px, 3px) rotate(-0.45deg);
+    }
+    80%{
+        transform: translate(3px, -2px) rotate(0.45deg);
+    }
+}
+
+/* BUTTONS */
+.controls{
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+button{
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.14rem;
+    text-transform: uppercase;
+    font-size: 0.74rem;
+    padding: 11px 22px;
+    background: linear-gradient(160deg, #2a0a0c, #120707);
+    border: 1px solid var(--gold-dim);
+    color: var(--bone);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+button:hover{
+    border-color: var(--crimson-glow);
+    color: #fff;
+    box-shadow: 0 0 16px rgba(255, 31, 61, 0.35);
+    transform: translateY(-1px);
+}
+button:active{
+    transform: translateY(0);
+}
+button.danger:hover{
+    border-color: var(--gold);
+    box-shadow: 0 0 16px rgba(201, 169, 97, 0.35)
+}
+/* WIN BANNER*/
+.overlay{
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(ellipse at 50% 40%, rgba(92, 10, 10,), rgba(5, 3, 3, 0.92));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+.overlay.show{
+    opacity: 1;
+    pointer-events: auto;
+}
+.overlay-content{
+    text-align: center;
+    padding: 40px 40px;
+    transform: scale(0.85);
+    transition: transform 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.overlay.show .overlay-content{
+    transform: scale(1);
+}
+.overlay-content .eyebrow{
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.4em;
+    font-size: 0.7rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+.overlay-content h2{
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 3rem;
+    margin: 0 0 14px;
+    background: linear-gradient(180deg, #fff4d6, var(--gold) 40%, var(--crimson-glow) 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 40px rgba(255, 31, 61, 0.6);
+    animation: titlePulse 1.4s ease-in-out infinite;
+}
+@keyframes titlePulse{
+    0%, 100%{
+        filter: drop-shadow(0 0 10px rgba(255, 31, 61, 0.5));
+    }
+    50%{
+        filter: drop-shadow(0 0 28px rgba(255, 31, 61, 0.9));
+    }
+}
+.overlay-content p {
+    font-size: 1.05rem;
+    color: var(--bone-dim);
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+}
+.overlay-content button{
+    font-size: 0.85rem;
+    padding: 13px 30px;
+}
+
+/* CONFETTI */
+#confetti-canvas{
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+}
+footer{
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    text-align: center;
+    opacity: 0.6;
+    margin-top: 4px;
+}
+
+@media (max-width: 380px){
+    h1{
+        font-size: 1.9rem;
+    }
+    .score-card .tally{
+        font-size: 1.6rem;
+    }
+    .cell{
+        font-size: 2.1re,;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    *{
+        animation-duration: 0.01ms !important; 
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
