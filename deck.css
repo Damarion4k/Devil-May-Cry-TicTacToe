@@ -101,4 +101,178 @@ h1{
     gap: 10px;
     align-items: stretch;
 }
+.score-card{
+    background: linear-gradient(160deg, rgba(26, 6, 8, 0.9), rgba(10, 8, 8, 0.95));
+    border: 1px solid var(--gold-dim);
+    border-radius: 6px;
+    padding: 12px 10px;
+    text-align: center;
+    position: relative;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+.score-card.active{
+    border-color: var(--crimson-glow);
+    box-shadow: 0 0 18px rgba(255, 31, 61, 0.35), inset 0 0 14px rgba(163, 13, 26, 0.15)
+}
+.score-card .name{
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+    margin-bottom: 2px;
+}
+.score-card.p1 .name{
+    color: #e8a3a3;
+}
+.score-card.p2 .name{
+    color: #a3b8c9;
+}
+.score-card .mark{
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-bottom: 4px;
+}
+.score-card .tally{
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: var(--bone);
+    text-shadow: 0 0 10px rgba(255, 31, 61, 0.25);
+    line-height: 1;
+}
+.vs-divider{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    color: var(--gold-dim);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    padding: 0 4px;
+}
+.goal-note{
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-top: -6px;
+}
+.goal-note b{
+    color: var(--crimson-glow);
+}
 
+/* STATUS */
+.status{
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.06;
+    color: var(--bone);
+    text-align: center;
+    transition: color 0.2 ease;
+}
+.status.win{
+    animation: statusPulse 1s ease-in-out infinite;
+}
+
+@Keyframes statusPulse{
+    0%, 100%{text-shadow: 0 0 10px rgba(255, 31, 61, 0.4); transform: scale(1);}
+    50%{text-shadow: 0 0 24px rgba(255, 31, 61, 0.9), 0 0 40px rgba(201, 169, 97, 0.4); transform: scale(1.04);}
+}
+
+/* BOARD */
+.board-wrap{
+    position: relative;
+    padding: 18px;
+    backgorund: linear-gradient(160deg, rgba(26, 6, 8, 0.85), rgba(8, 6, 6, 0.92));
+    border: 1px solid var(--gold-dim);
+    border-radius: 10px;
+    box-shadow: 0 0 1px rgba(163, 13, 26, 0.25),
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    inset 0 0 40px rgba(92, 10, 10, 0.15);
+}
+.board-wrap::before,
+.board-wrap::after,
+.board-wrap .corner-tl,
+.board-wrap .corner-br{
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--gold);
+    opacity: 0.7;
+}
+.board-wrap::before{
+    top: 6px;
+    left: 6px;
+    border-right: none;
+    border-bottom: none;
+}
+.board-wrap::after{
+    bottom: 6px;
+    right: 6px;
+    border-left: none;
+    border-top: none;
+}
+.board-wrap .corner-tl{
+    top: 6px; 
+    right: 6px;
+    border-left: none;
+    border-top: none;
+}
+.board-wrap .corner-br{
+    bottom: 6px;
+    left: 6px;
+    border-right: none;
+    border-top: none;
+}
+.board{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 8px;
+    width: min(340px, 78vw);
+    height: min(340px, 78w);
+}
+.cell{
+    background: linear-gradient(145deg, #150707, #0c0606);
+    border: 1px solid rgba(201, 169, 97, 0.25);
+    border-rafius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.6rem;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+    user-select: none;
+}
+.cell:hover:not(.filled){
+    background: linear-gradient(145deg, #220a0a, #120707);
+    border-color: var(--crimson-glow);
+    box-shadow: inset 0 0 16px rgba(163, 13, 26, 0.35);
+}
+.cell:active:not(.filled){
+    transform: scale(0.95);
+}
+.cell.filled{
+    cursor: default;
+}
+.cell .mark-x, .cell .mark-o{
+    display: inline-block;
+    animation: markIn 0.28s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.cell .mark-x{
+    color: var(--crimson-glow);
+    text-shadow: 0 0 14px rgba(255,31,61, 0.75), 0 0 2px #fff;
+    font-weight: 700;
+}
+.cell .mark-o{
+    color: var(--go)
+}
